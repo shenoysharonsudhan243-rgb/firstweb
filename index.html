@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Giving Thread - Connecting Donors & Needs</title>
+    <style>
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #28a745;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--white);
+            color: var(--text-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://source.unsplash.com/random/1200x500/?charity,helping');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .hero h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1e7e34; /* Darker green */
+        }
+
+        .clothing-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .item-card {
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 350px; /* Consistent height for HD look in gallery preview */
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-details {
+            padding: 1rem;
+        }
+
+        .item-details h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #ffc107;
+            color: var(--text-color);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--text-color);
+            color: var(--white);
+            margin-top: 3rem;
+        }
+
+        /* Modal for large image view */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: 5% auto; /* Adjusted margin to center better on large screens */
+            display: block;
+            width: 90%;
+            max-width: 900px; /* Allows the high-res image to show more detail */
+        }
+
+        .modal-content, #caption {
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        @keyframes zoom {
+            from {transform:scale(0)}
+            to {transform:scale(1)}
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<marquee>DONATE CLOTHES THAT ARE NOT USED</marquee>
+
+    <header>
+        <h1>The Giving Thread</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#donate">Donate Item</a>
+            <a href="#clothing">View Items</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section class="hero" id="home">
+            <h2>Give Life to Your Unused Items. Find Joy in Giving.</h2>
+            <p>We connect your generous donations with those in our community who need them most, starting with high-quality clothing.</p>
+            <button class="btn" onclick="alert('Thank you for your interest! We are setting up our donation form.');">Start Donating Now</button>
+        </section>
+        
+        <hr>
+
+        <section id="clothing">
+            <h2>Available Clothing Donations</h2>
+            <p>Browse our current selection of high-quality, pre-loved items.</p>
+
+            <div class="clothing-gallery">
+                
+                <div class="item-card">
+                    <img src="https://i.postimg.cc/50H3SZXh/SHIRT-AND-TROUSER.png" alt="Formal Shirt and Trousers Set" data-description="A smart, coordinated set of a crisp shirt and comfortable trousers. Excellent for job interviews or daily wear." onclick="openModal(this)">
+                    <div class="item-details">
+                        <h3>Formal Shirt & Trousers</h3>
+                        <p>Size: Large (Unisex)</p>
+                        <span class="tag">New Listing</span>
+                        <button class="btn" style="float: right;" onclick="requestItem('Formal Shirt and Trousers Set')">Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card">
+                    <img src="https://i.postimg.cc/tCDx7BTs/JACKETS.png" alt="Heavy Winter Jacket" data-description="A durable, insulated jacket providing excellent protection against cold weather. Donated in great condition." onclick="openModal(this)">
+                    <div class="item-details">
+                        <h3>Heavy Winter Jacket</h3>
+                        <p>Size: Medium (Men's)</p>
+                        <span class="tag">Available</span>
+                        <button class="btn" style="float: right;" onclick="requestItem('Heavy Winter Jacket')">Request</button>
+                    </div>
+                </div>
+
+                <div class="item-card">
+                    <img src="https://i.postimg.cc/0yWDXV1r/JEANS.png" alt="Classic Blue Denim Jeans" data-description="Standard fit blue denim jeans. Durable, comfortable, and recently cleaned." onclick="openModal(this)">
+                    <div class="item-details">
+                        <h3>Classic Denim Jeans</h3>
+                        <p>Size: 32x32 (Unisex)</p>
+                        <span class="tag">Available</span>
+                        <button class="btn" style="float: right;" onclick="requestItem('Classic Blue Denim Jeans')">Request</button>
+                    </div>
+                </div>
+                
+                <div class="item-card">
+                    <img src="https://i.postimg.cc/XqSwcXSZ/T-SHIRT.png" alt="Assorted T-Shirts Pack" data-description="A pack of various basic, clean cotton T-shirts. Essential for everyday wear." onclick="openModal(this)">
+                    <div class="item-details">
+                        <h3>Everyday T-Shirt Pack</h3>
+                        <p>Size: Small (Women's)</p>
+                        <span class="tag">New Listing</span>
+                        <button class="btn" style="float: right;" onclick="requestItem('Assorted T-Shirts Pack')">Request</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+        <hr>
+        
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <p>Have items to donate or need assistance? Reach out to us!</p>
+            <p>Email: <a href="mailto:contact@givingthread.org">contact@givingthread.org</a></p>
+            <p>Phone: (555) CHARITY</p>
+        </section>
+
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption" style="text-align: center; color: var(--white); padding: 10px 0;"></div>
+    </div>
+
+
+    <footer>
+        &copy; 2025 The Giving Thread Charity Service. All rights reserved.
+    </footer>
+
+    <script>
+        // Get the modal elements
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("img01");
+        var captionText = document.getElementById("caption");
+
+        // Function to open the modal
+        function openModal(element) {
+            modal.style.display = "block";
+            modalImg.src = element.src; // Set the image source
+            modalImg.alt = element.alt; // Set the alt text
+            captionText.innerHTML = "<strong>" + element.alt + "</strong><br>" + element.getAttribute('data-description'); // Set description as caption
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Simple function for item request button
+        function requestItem(itemName) {
+            alert('You have requested the item: "' + itemName + '". Our team will contact you shortly to confirm eligibility and arrange pickup/delivery!');
+        }
+
+        // Close the modal if the user clicks anywhere outside of the modal content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
